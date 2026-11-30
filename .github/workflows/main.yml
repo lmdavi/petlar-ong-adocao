@@ -1,0 +1,22 @@
+name: Rodar Testes Automaticos
+
+on: [push]
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar codigo do repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar pytest
+        run: pip install pytest
+
+      - name: Executar testes
+        run: pytest
+    
